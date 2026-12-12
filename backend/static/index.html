@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusFlow Autopilot</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>CampusFlow <span>Autopilot</span></h1>
+  <div id="mode" class="pill">loading...</div>
+</header>
+
+<main>
+  <section class="cards" id="cards"></section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>1 · Feed it a notice</h2>
+      <input id="title" placeholder="Title, e.g. CSE Year 3: Internal Test 2 schedule">
+      <textarea id="body" rows="5" placeholder="Paste the full announcement text..."></textarea>
+      <div class="row">
+        <button id="send">Run Autopilot</button>
+        <button class="ghost" id="sample">Load 6 sample notices</button>
+        <button class="ghost" id="scan">Scan inbox/ folder</button>
+      </div>
+      <div id="result" class="result"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Before vs After</h2>
+      <div id="ba"></div>
+      <h2 style="margin-top:18px">Announcements by category</h2>
+      <div id="bars"></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>2 · Tasks created</h2>
+      <table id="tasks"></table>
+    </div>
+    <div class="panel">
+      <h2>3 · Agent run log</h2>
+      <table id="runs"></table>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>4 · Emails sent <a class="link" href="/api/tracker.xlsx">⬇ Excel tracker</a></h2>
+      <ul id="mails" class="mails"></ul>
+      <pre id="mailview" class="mailview">Click an email to preview it.</pre>
+    </div>
+    <div class="panel">
+      <h2>Routed announcements</h2>
+      <table id="anns"></table>
+      <div class="row"><button class="danger" id="reset">Reset demo data</button></div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
